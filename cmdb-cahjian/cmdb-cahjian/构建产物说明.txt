@@ -1,0 +1,81 @@
+飞书插件构建产物说明
+====================
+
+✅ 已完成配置
+-------------
+
+1. ✅ 构建完成
+   - 运行了 npm run build
+   - 生成了 dist 目录
+   - 包含完整的构建产物
+
+2. ✅ package.json 配置
+   - 添加了 "output": "dist" 字段
+   - 版本更新为 1.8.0
+
+3. ✅ .gitignore 配置
+   - 移除了 dist 目录的忽略规则
+   - 添加了说明注释
+
+4. ✅ 文档完善
+   - 创建了《飞书插件提交说明.md》
+   - 更新了 README.md
+   - 创建了提交前检查脚本
+
+构建产物结构
+-----------
+
+dist/
+├── assets/
+│   ├── index-iHJk5ZWl.css              (3.11 KB)
+│   ├── index-Xv2B3kap.js               (805.82 KB)
+│   └── RenderMarkDown-AH22ZAK2-B49FGUM4.js  (162.29 KB)
+└── index.html                          (8.43 KB)
+
+总大小：约 980 KB
+
+重要提示
+--------
+
+⚠️ 飞书插件要求：
+   - dist 目录必须提交到 Git 仓库
+   - 每次修改源代码后需要重新构建
+   - 构建后需要提交 dist 目录
+
+提交步骤
+--------
+
+1. 构建项目
+   npm run build
+
+2. 检查构建产物（可选）
+   chmod +x check-before-commit.sh
+   ./check-before-commit.sh
+
+3. 提交到 Git
+   git add .
+   git commit -m "build: 添加/更新构建产物"
+   git push
+
+在飞书中使用
+-----------
+
+开发环境：
+  http://localhost:3000
+
+生产环境：
+  https://your-domain.com
+
+部署方式：
+  - 一键部署：./deploy.sh
+  - 手动部署：参考 FEISHU_DEPLOY.md
+
+相关文档
+--------
+
+- 飞书插件提交说明.md  - 详细的构建和提交指南
+- README.md            - 项目使用文档
+- 一键部署使用说明.md   - 快速部署指南
+
+版本：v1.8.0
+更新日期：2026-01-22

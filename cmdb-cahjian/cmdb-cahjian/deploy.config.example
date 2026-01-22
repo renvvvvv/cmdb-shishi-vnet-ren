@@ -1,0 +1,21 @@
+# 部署配置文件示例
+# 复制此文件为 deploy.config 并填写实际值
+# 注意：deploy.config 已在 .gitignore 中，不会被提交
+
+# 服务器配置
+SERVER_HOST=user@your-server.com
+DEPLOY_PATH=/var/www/feishu-plugin
+DOMAIN=your-domain.com
+PROXY_PORT=3001
+
+# SSH 配置（可选）
+# SSH_KEY_PATH=~/.ssh/id_rsa
+# SSH_PORT=22
+
+# HTTPS 配置（可选）
+# SETUP_HTTPS=yes
+# SSL_EMAIL=admin@your-domain.com
+
+# 备份配置（可选）
+# BACKUP_ENABLED=yes
+# BACKUP_PATH=/var/backups/feishu-plugin

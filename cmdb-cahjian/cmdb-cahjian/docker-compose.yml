@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  feishu-plugin:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - TARGET_API_URL=https://digitaltwin.meta42.indc.vnet.com/openapi/device_twin/reported/list
+      - API_AUTH_HEADER=Basic dGVjaG5pcXVlX2NlbnRlcjoyMVZpYW5ldEBWbmV0LmNvbQ==
+    restart: unless-stopped
+    volumes:
+      - ./dist:/app/dist:ro
+    networks:
+      - feishu-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./dist:/usr/share/nginx/html:ro
+      # 如果使用HTTPS，挂载证书
+      # - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - feishu-plugin
+    restart: unless-stopped
+    networks:
+      - feishu-network
+
+networks:
+  feishu-network:
+    driver: bridge
