@@ -5,11 +5,7 @@
 ## 📚 文档
 
 - **[README.md](README.md)** - 项目说明和使用指南（本文档）
-- **[飞书插件提交说明.md](飞书插件提交说明.md)** - 构建和提交指南 ⭐
-- **[一键部署使用说明.md](一键部署使用说明.md)** - 一键部署快速上手（中文）
-- **[QUICK_DEPLOY.md](QUICK_DEPLOY.md)** - 快速部署指南（3分钟上手）
-- **[FEISHU_DEPLOY.md](FEISHU_DEPLOY.md)** - 飞书服务器部署指南（详细版）
-- **[DEPLOY_SCRIPTS.md](DEPLOY_SCRIPTS.md)** - 部署脚本详细说明
+- **[FEISHU_DEPLOY.md](FEISHU_DEPLOY.md)** - 飞书服务器部署指南
 
 ---
 
@@ -387,50 +383,23 @@ npm run proxy    # 启动代理服务（端口 3001）
 
 ### 生产部署
 
-#### 方式1: 一键部署（推荐）⭐
-
-**Linux/Mac:**
-```bash
-# 1. 检查环境（可选）
-chmod +x check-deploy-ready.sh
-./check-deploy-ready.sh
-
-# 2. 运行部署
-chmod +x deploy.sh
-./deploy.sh
-
-# 或使用 npm 命令
-npm run deploy
-```
-
-**Windows:**
-```powershell
-# 运行部署
-.\deploy.ps1
-
-# 或使用 npm 命令
-npm run deploy:win
-```
-
-**部署脚本功能：**
-- ✅ 自动构建前端
-- ✅ 自动上传文件
-- ✅ 自动配置服务器
-- ✅ 自动启动服务
-- ✅ 自动配置 Nginx
-- ✅ 可选配置 HTTPS
-
-详细说明：[QUICK_DEPLOY.md](QUICK_DEPLOY.md)
-
-#### 方式2: 手动部署
-
+#### 构建项目
 ```bash
 npm run build
 ```
 
 构建产物在 `dist` 目录，可部署到任意静态服务器。
 
-详细说明：[FEISHU_DEPLOY.md](FEISHU_DEPLOY.md)
+#### 一键部署到服务器
+```bash
+# Linux/Mac
+./deploy.sh
+
+# Windows
+.\deploy.ps1
+```
+
+详细部署说明请查看：[FEISHU_DEPLOY.md](FEISHU_DEPLOY.md)
 
 **注意**：生产环境需要单独部署代理服务器，或配置服务器端 CORS。
 
@@ -492,9 +461,8 @@ MIT License
 ---
 
 **更新日期**：2026-01-22  
-**版本**：v1.8.0  
-**新增功能**：
-- 一键部署脚本（Linux/Mac/Windows）
-- 部署环境检查工具
-- 快速部署指南
-- npm 部署命令支持
+**版本**：v1.9.0  
+**更新内容**：
+- 整理项目文档，简化文档结构
+- 保留核心文档：README.md 和 FEISHU_DEPLOY.md
+- 优化部署流程说明

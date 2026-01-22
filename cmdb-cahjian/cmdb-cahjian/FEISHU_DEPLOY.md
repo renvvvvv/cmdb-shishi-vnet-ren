@@ -14,62 +14,28 @@ Nginx (your-domain.com)
                   目标API (digitaltwin.meta42.indc.vnet.com)
 ```
 
-## 🚀 一键部署（推荐）
+## 🚀 部署步骤
 
-### Linux/Mac 用户
+### 方式1: 一键部署（推荐）
 
 ```bash
-# 给脚本添加执行权限
+# Linux/Mac
 chmod +x deploy.sh
-
-# 运行部署脚本
 ./deploy.sh
-```
 
-### Windows 用户
-
-```powershell
-# 以管理员身份运行 PowerShell
-# 执行部署脚本
+# Windows
 .\deploy.ps1
 ```
 
-### 部署脚本功能
+部署脚本会自动完成：
+1. 构建前端项目
+2. 上传文件到服务器
+3. 安装依赖
+4. 启动代理服务器（PM2）
+5. 配置 Nginx
+6. 可选配置 HTTPS
 
-一键部署脚本会自动完成以下操作：
-
-1. ✅ 检查本地依赖（Node.js、npm、ssh、scp）
-2. ✅ 构建前端项目
-3. ✅ 准备部署文件（生成 Nginx 和 PM2 配置）
-4. ✅ 上传文件到服务器
-5. ✅ 安装服务器依赖
-6. ✅ 启动代理服务器（使用 PM2）
-7. ✅ 配置 Nginx
-8. ✅ 可选：配置 HTTPS（Let's Encrypt）
-
-### 部署前准备
-
-1. **服务器要求**：
-   - 已安装 Node.js (v14+)
-   - 已安装 Nginx
-   - 已配置 SSH 密钥登录（推荐）
-   - 有 sudo 权限
-
-2. **本地要求**：
-   - 已安装 Node.js 和 npm
-   - 已安装 SSH 客户端
-   - 可以通过 SSH 连接到服务器
-
-3. **域名配置**：
-   - 域名已解析到服务器 IP
-
----
-
-## 📋 手动部署（5步）
-
-如果不使用一键部署脚本，可以按照以下步骤手动部署：
-
-### 1. 构建前端
+### 方式2: 手动部署（5步）
 
 ```bash
 npm install
@@ -307,33 +273,19 @@ pm2 start proxy-server.js -i max --name feishu-proxy
 
 ## 🔄 快速更新
 
-使用一键部署脚本更新已部署的插件：
+更新已部署的插件：
 
 ```bash
-# Linux/Mac
-./deploy.sh
+# 方式1: 使用一键部署脚本
+./deploy.sh  # 或 .\deploy.ps1
 
-# Windows
-.\deploy.ps1
+# 方式2: 手动更新
+npm run build
+scp -r dist/ user@server:/var/www/feishu-plugin/
+ssh user@server 'pm2 restart feishu-proxy'
 ```
 
-脚本会自动：
-- 重新构建前端
-- 上传新文件
-- 重启代理服务器
-- 重载 Nginx 配置
-
 ## 🆘 常见问题
-
-### Q: 一键部署脚本执行失败？
-
-**A:** 检查：
-1. 是否有 SSH 连接权限：`ssh user@server`
-2. 服务器是否已安装 Node.js 和 Nginx
-3. 是否有 sudo 权限
-4. 防火墙是否开放 80/443 端口
-
-### Q: 部署后API调用失败？
 
 **A:** 检查：
 1. 代理服务器是否运行：`pm2 status`
@@ -353,17 +305,12 @@ pm2 start proxy-server.js -i max --name feishu-proxy
 
 **A:** 
 ```bash
-# 方式1: 使用一键部署脚本（推荐）
+# 使用一键部署脚本（推荐）
 ./deploy.sh  # 或 .\deploy.ps1
 
-# 方式2: 手动更新
-# 1. 本地构建
+# 或手动更新
 npm run build
-
-# 2. 上传dist目录
 scp -r dist/ user@server:/var/www/feishu-plugin/
-
-# 3. 重启代理服务器（如果修改了）
 ssh user@server 'pm2 restart feishu-proxy'
 ```
 
@@ -376,18 +323,6 @@ ssh user@server 'pm2 logs feishu-proxy'
 
 # 查看 Nginx 日志
 ssh user@server 'sudo tail -f /var/log/nginx/access.log'
-ssh user@server 'sudo tail -f /var/log/nginx/error.log'
-```
-
-### Q: 如何回滚到之前的版本？
-
-**A:**
-```bash
-# 1. 在本地切换到之前的 git 版本
-git checkout <commit-hash>
-
-# 2. 重新运行部署脚本
-./deploy.sh
 ```
 
 ## 📞 技术支持
